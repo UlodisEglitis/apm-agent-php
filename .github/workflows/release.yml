@@ -51,10 +51,10 @@ jobs:
       id-token: write
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Download package artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: packages-*
           path: ${{ env.BUILD_PACKAGES }}
@@ -67,7 +67,7 @@ jobs:
           ls -R ${{ env.BUILD_PACKAGES }}
 
       - name: generate build provenance
-        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be  # v2.4.0
+        uses: actions/attest-build-provenance@96278af6caaf10aea03fd8d33a09a777ca52d62f  # v3.2.0
         with:
           subject-path: "${{ github.workspace }}/${{ env.BUILD_PACKAGES }}/*"
 
@@ -81,7 +81,7 @@ jobs:
           project-number: '911195782929'
 
       - id: 'upload-file'
-        uses: 'google-github-actions/upload-cloud-storage@v2'
+        uses: 'google-github-actions/upload-cloud-storage@v3'
         with:
           path: "${{ env.BUILD_PACKAGES }}.zip"
           destination: "${{ env.BUCKET_NAME }}/${{ github.run_id }}"
@@ -105,7 +105,7 @@ jobs:
       # this artifact name is used also in some other places,
       # such as ./.github/workflows/test-packages.yml.
       # Therefore v4 cannot be used at the moment.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: signed-artifacts
           path: signed-artifacts.zip
@@ -139,8 +139,8 @@ jobs:
       TAG_NAME: ${{ github.ref_name }}
     steps:
 
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
         with:
           name: signed-artifacts
           path: ${{ env.BUILD_PACKAGES }}
