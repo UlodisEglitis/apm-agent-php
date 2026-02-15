@@ -41,14 +41,14 @@ jobs:
     env:
       BUILD_ARCHITECTURE: ${{ matrix.arch }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Build
         run: |
           uname -a
           echo "Detected CPUs: $(nproc)"
           make -f .ci/Makefile build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: package-parts-${{ matrix.arch }}
           path: |
